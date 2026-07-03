@@ -1,0 +1,8 @@
+# Job-OS core dependencies (kept deliberately tiny)
+pypdf>=4.0       # merge cover letter + CV into one application.pdf
+certifi>=2024.0  # TLS trust store for the job-board APIs
+PyYAML>=6.0      # config/profile.yml
+
+# System dependency (not pip): tectonic — compiles LaTeX CVs & letters
+#   macOS:  brew install tectonic
+#   Linux:  https://tectonic-typesetting.github.io
