@@ -1,0 +1,96 @@
+# ══════════════════════════════════════════════════════════════════════
+#  Job-OS user profile — THE one file that personalizes everything.
+#
+#  Setup:   cp config/profile.example.yml config/profile.yml
+#  Then edit config/profile.yml — it is gitignored and NEVER leaves
+#  your machine (see DATA_CONTRACT.md).
+#
+#  Golden rule: only put skills you GENUINELY have. Job-OS is built
+#  around honest applications — it will never fake a skill for you.
+# ══════════════════════════════════════════════════════════════════════
+
+# ── who you are ─────────────────────────────────────────────────────
+name: Alex Example
+email: alex@example.com
+phone: "+49 123 4567890"
+location: "Berlin, Germany"
+
+links:
+  portfolio: "https://alex-example.github.io"
+  github: "https://github.com/alex-example"
+  linkedin: "https://linkedin.com/in/alex-example"
+
+languages:
+  - "English — fluent"
+  - "German — B1 (improving)"
+
+# Printed prominently in letters/emails when set. Honest beats polished:
+# if your language level or experience has a gap, say it up front.
+honesty_note: "My German is currently B1 and improving; I work fluently in English."
+
+availability:
+  earliest_start: "2026-09-01"
+  hours_per_week: 20
+
+salary_note: "standard working-student range for the region"
+
+# Email sign-off used by the letter renderer and scaffolded drafts.
+signature: |
+  Alex Example
+  Master's Student — Data Science, Example University
+  Portfolio: https://alex-example.github.io · GitHub: github.com/alex-example
+
+# ── skill matching (drives tools/tailor.py) ────────────────────────
+# skills_have  = you can genuinely claim these in a CV today
+# skills_learning = you know the basics, honestly framed as "basic"
+skills_have:
+  - python
+  - sql
+  - docker
+  - git
+  - rest api
+  - fastapi
+  - machine learning
+  - nlp
+  - llm
+  - prompt engineering
+  - workflow automation
+  - data pipeline
+
+skills_learning:
+  - pandas
+  - numpy
+
+# Roles matching any regex below get FLAGGED in triage (not hidden —
+# you decide). Tune to your own constraints.
+dealbreakers:
+  "language above my level":
+    - "\\bc1\\b"
+    - "\\bc2\\b"
+    - "verhandlungssicher"
+    - "flie(ss|ß)end(es)? deutsch"
+    - "sehr gute deutschkenntnisse"
+  "full-time before graduation":
+    - "\\bvollzeit\\b"
+    - "full[- ]time"
+  "sales / support role":
+    - "\\bsales\\b"
+    - "vertrieb"
+    - "customer support"
+    - "call center"
+
+# ── discovery defaults (tools/discover.py) ─────────────────────────
+search:
+  keywords:
+    - "Werkstudent Data Science"
+    - "Werkstudent Künstliche Intelligenz"
+    - "Working Student AI"
+    - "Werkstudent Python"
+  cities:
+    - "Berlin"
+    - "München"
+    - "Hamburg"
+    - "Stuttgart"
+  radius_km: 40
+  # extra queries for the global remote boards (English-first)
+  remote_keywords: ["machine learning", "data", "python", "ai"]

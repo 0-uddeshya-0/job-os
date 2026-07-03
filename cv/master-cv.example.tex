@@ -1,0 +1,74 @@
+% ============================================================
+%  Job-OS master CV template
+%  1. cp cv/master-cv.example.tex cv/master-cv.tex   (gitignored)
+%  2. Fill in YOUR details, compile:  cd cv && tectonic master-cv.tex
+%
+%  ⚠ Keep the EDUCATION marker line exactly as-is — apply.py injects
+%    a per-job tailored PROFILE line right above it.
+% ============================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{2E6E6E}
+\definecolor{slate}{HTML}{2B2B2B}
+\definecolor{dategray}{HTML}{6A6A6A}
+\definecolor{rulegray}{HTML}{BFBFBF}
+
+\hypersetup{colorlinks=true, urlcolor=accent}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\setlist[itemize]{leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt,
+                  label=\textcolor{accent}{\footnotesize\textbullet}}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{8pt}{\large\bfseries\color{slate}\MakeUppercase{#1}}\par
+  \vspace{1pt}{\color{rulegray}\rule{\linewidth}{0.6pt}}\par\vspace{5pt}}
+\newcommand{\tl}[2]{%
+  \noindent\begin{minipage}[t]{2.6cm}\raggedright{\small\color{dategray}#1}\end{minipage}%
+  \hfill\begin{minipage}[t]{\dimexpr\linewidth-2.9cm\relax}#2\end{minipage}\par\vspace{6pt}}
+
+\begin{document}
+
+% ====================== HEADER ======================
+{\Huge\bfseries\color{slate} YOUR NAME}\par\vspace{6pt}
+{\small
+\href{mailto:you@example.com}{you@example.com}\quad
++00\,000\,0000000\quad Your City\par\vspace{3pt}
+\href{https://linkedin.com/in/you}{linkedin.com/in/you}\quad
+\href{https://github.com/you}{github.com/you}\quad
+\href{https://you.example.com}{you.example.com}
+}\par
+
+% ====================== EDUCATION ======================
+\cvsection{Education}
+\tl{2024 -- 2027}{\textbf{Your University} \\ Master's in Your Field}
+\tl{2019 -- 2023}{\textbf{Your Previous University} \\ Bachelor's in Your Field}
+
+% ====================== PROJECTS ======================
+\cvsection{Projects}
+\textbf{Project One — one honest line about what it does}
+\begin{itemize}
+  \item What you built, with which stack, and the concrete outcome.
+\end{itemize}
+\textbf{Project Two}
+\begin{itemize}
+  \item Same again: stack + outcome, no adjectives.
+\end{itemize}
+
+% ====================== EXPERIENCE ======================
+\cvsection{Professional Experience}
+\tl{2023 -- 2024}{\textbf{Company} --- Role
+\begin{itemize}
+  \item What you did and what changed because of it.
+\end{itemize}}
+
+% ====================== SKILLS ======================
+\cvsection{Skills \& Languages}
+\textbf{Programming:} the skills from your profile.yml — only what you genuinely have.\par\vspace{4pt}
+\textbf{Languages:} English --- fluent · German --- B1
+
+\end{document}
