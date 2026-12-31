@@ -2,14 +2,14 @@
 """
 discover.py — multi-source job discovery orchestrator.
 
-Runs every provider in providers.py, merges + dedupes (by url) + dedupes
+Runs the selected providers in providers.py, merges + dedupes (by url) + dedupes
 against companies you already applied to (registry + board), scores each
 lead, and writes ONE unified funnel: data/leads.json.
 
 Search keywords/cities come from config/profile.yml (overridable via flags).
 
 Usage:
-  python tools/discover.py                                # all providers
+  python tools/discover.py                                # default providers
   python tools/discover.py --provider remoteok remotive   # remote only
   python tools/discover.py --was "Working Student AI" --wo Berlin --since 14
   python tools/discover.py --merge extra_leads.json       # fold external leads in
@@ -74,7 +74,7 @@ def score(lead):
 def main():
     profile = cfg.load()
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--provider", nargs="+", default=list(P.PROVIDERS),
+    ap.add_argument("--provider", nargs="+", default=P.DEFAULT_PROVIDERS,
                     choices=list(P.PROVIDERS))
     ap.add_argument("--was", action="append", help="keyword(s); repeatable")
     ap.add_argument("--wo", action="append", help="city/ies; repeatable")

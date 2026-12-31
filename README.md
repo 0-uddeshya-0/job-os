@@ -127,6 +127,21 @@ search:
   cities:   ["Berlin", "München"]
 ```
 
+## Try a US search
+
+After setting up your profile, run:
+
+```bash
+python tools/discover.py --provider thejobsapi --was engineer --wo US
+```
+
+The [Jobs API demo feed](https://api.thejobsapi.com/v1/demo/jobs?limit=3) is a shared
+sample of 500 US postings refreshed daily. It needs no key. The default search skips it.
+Job-OS matches title keywords locally. Use `--wo Seattle` for an exact city match or
+`--wo "Seattle, WA"` for a location label, including secondary worksites. Radius search
+doesn't apply to this feed. Check `data/leads.json` for all matches, including
+those below the terminal shortlist score. An empty result only describes the current sample.
+
 ## Add a job source (~30 lines)
 
 Providers are plain functions — the contract (adapted from career-ops) is one normalized
