@@ -12,6 +12,7 @@ All built-in sources are legitimate PUBLIC APIs — no auth-walled scraping:
                   The single biggest German aggregator; covers most employers.
   remoteok        remoteok.com/api  — global remote jobs, English-first.
   remotive        remotive.com/api  — global remote jobs, English-first.
+  thejobsapi      opt-in daily sample of US postings.
 
 Adding a provider = one function that returns [ _norm(...) ] and one entry in
 PROVIDERS. See CONTRIBUTING notes in README.
@@ -19,6 +20,7 @@ PROVIDERS. See CONTRIBUTING notes in README.
 Normalized lead schema:
   {source, title, company, location, url, posted, description}
 """
+import datetime as dt
 import json
 import re
 import ssl
@@ -129,8 +131,49 @@ def remotive(remote_keywords=None, **_):
     return out
 
 
+def thejobsapi(keywords, cities, since_days=30, **_):
+    """Opt-in daily US sample. Keep search terms and location filters local."""
+    terms = [kw.strip().casefold() for kw in keywords if kw.strip()]
+    places = {city.strip().casefold() for city in cities if city.strip()}
+    today = dt.datetime.now(dt.timezone.utc).date()
+    cutoff = (today - dt.timedelta(days=since_days)).isoformat() if since_days else ""
+    out, cursors = [], set()
+    params = {"limit": 100}
+    for _ in range(5):  # 500 jobs, 100 per page
+        page = _json("https://api.thejobsapi.com/v1/demo/jobs?" + urllib.parse.urlencode(params))
+        for job in page["jobs"]:
+            title = (job.get("title") or "").strip()
+            url = (job.get("url") or "").strip()
+            posted = (job.get("posted_at") or "")[:10]
+            if not url.startswith(("https://", "http://")) or not urllib.parse.urlsplit(url).netloc:
+                continue
+            if posted < cutoff:
+                continue
+            if not any(term in title.casefold() for term in terms):
+                continue
+            locations = job.get("locations") or []
+            names = {loc[key].casefold() for loc in locations
+                     for key in ("city", "label") if loc.get(key)}
+            if "us" not in places and not places.intersection(names):
+                continue
+            labels = "; ".join(loc["label"] for loc in locations if loc.get("label"))
+            out.append(_norm("thejobsapi", title, job.get("organization"), labels or "US",
+                             url, posted, job.get("description_text")))
+        cursor = page.get("next_cursor")
+        if not cursor:
+            return out
+        if cursor in cursors:
+            raise ValueError("The Jobs API returned a repeated cursor")
+        cursors.add(cursor)
+        params["cursor"] = cursor
+    raise ValueError("The Jobs API sample exceeded five pages")
+
+
 PROVIDERS = {
     "arbeitsagentur": arbeitsagentur,
     "remoteok": remoteok,
     "remotive": remotive,
+    "thejobsapi": thejobsapi,
 }
+
+DEFAULT_PROVIDERS = [name for name in PROVIDERS if name != "thejobsapi"]
